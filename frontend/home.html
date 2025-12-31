@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>PAW FINDERS - Premium Pet Adoption & Care</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="Pet Adoption, Pet Care, Animal Rescue" name="keywords">
+    <meta content="Find your perfect furry companion at Paw Finders" name="description">
+
+    <!-- Favicon -->
+    <link href="img/favicon.ico" rel="icon">
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">  
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&family=Roboto:wght@700&display=swap" rel="stylesheet">  
+
+    <!-- Icon Font Stylesheet -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="lib/flaticon/font/flaticon.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet">
+
+    <!-- Libraries Stylesheet -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --dark: #292F36;
+            --light: #F7FFF7;
+            --accent: #FFE66D;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background-color: #f9f9f9;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 700;
+        }
+        
+        /* Custom Animations */
+        .animated-element {
+            transition: all 0.5s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .brand-identifier {
+            display: flex;
+            justify-content: center;
+            background: linear-gradient(90deg, #FF6B6B, #FFE66D, #4ECDC4, #6A5ACD, #FF6B6B);
+            background-size: 400% 400%;
+            animation: gradient-shift 10s ease infinite;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5), inset 0 0 15px rgba(255,255,255,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .brand-identifier span {
+            font-family: 'Poppins', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            display: inline-block;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3), 0 0 20px rgba(255,255,255,0.5);
+            animation: float 2s ease-in-out infinite;
+            animation-delay: calc(0.2s * var(--i));
+            margin: 0 2px;
+            position: relative;
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@900&display=swap');
+
+        .brand-identifier span::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 50%;
+            filter: blur(4px);
+            opacity: 0.7;
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .brand-identifier span {
+                font-size: 36px;
+            }
+        }
+        
+        /* Add sparkle effects */
+        .brand-identifier::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+            opacity: 0.2;
+            animation: sparkle 6s linear infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes sparkle {
+            0% { transform: translateX(-30%) translateY(-20%) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.6; }
+            100% { transform: translateX(30%) translateY(20%) rotate(360deg); opacity: 0; }
+        }
+        
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .brand-identifier span {
+            display: inline-block;
+            transform: translateY(0);
+            animation: letter-float 3s ease-in-out infinite;
+            animation-delay: calc(0.1s * var(--i));
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Enhanced floating animation for letters */
+        @keyframes letter-float {
+            0%, 100% { transform: translateY(0) rotate(0deg); text-shadow: 0 0 10px rgba(255,255,255,0.8); }
+            25% { transform: translateY(-10px) rotate(-5deg); text-shadow: 0 0 15px rgba(255,255,255,0.9), 0 0 20px var(--accent); }
+            75% { transform: translateY(-5px) rotate(5deg); text-shadow: 0 0 15px rgba(255,255,255,0.9), 0 0 20px var(--primary); }
+        }
+        
+        /* Add colorful styles to individual letters */
+        .brand-identifier span:nth-child(odd) {
+            color: #fff;
+            text-shadow: 0 0 10px var(--primary), 0 0 20px rgba(255,107,107,0.8);
+        }
+        
+        .brand-identifier span:nth-child(even) {
+            color: #fff;
+            text-shadow: 0 0 10px var(--secondary), 0 0 20px rgba(78,205,196,0.8);
+        }
+        
+        .brand-identifier span:nth-child(3n) {
+            color: #fff;
+            text-shadow: 0 0 10px var(--accent), 0 0 20px rgba(255,230,109,0.8);
+        }
+        
+        /* Enhanced Top Bar */
+        .topbar {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 10px 0;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .topbar i {
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            height: 50px;
+            width: 50px;
+            line-height: 50px;
+            text-align: center;
+            margin-right: 15px;
+            transition: all 0.3s;
+        }
+        
+        .topbar i:hover {
+            background-color: white;
+            color: var(--primary);
+            transform: rotate(10deg);
+        }
+        
+        /* Enhanced Navbar */
+        .navbar {
+            background-color: white !important;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .navbar-brand h1 {
+            color: var(--dark);
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand i {
+            color: var(--primary);
+        }
+        
+        .nav-item .nav-link {
+        font-family: 'Roboto', sans-serif;
+        position: relative;
+        margin-left: 30px;
+        padding: 30px 0;
+        font-size: 18px;
+        font-weight: 700;
+        text-transform: uppercase;
+        color: var(--dark);
+        outline: none;
+        transition: .9s;
+        }
+        
+        .nav-item .nav-link:hover {
+            background-color: rgba(255, 107, 107, 0.1);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .nav-item .nav-link.active {
+            background-color: rgba(255, 107, 107, 0.2);
+            color: var(--primary);
+        }
+        
+        .nav-contact {
+            background: linear-gradient(90deg, var(--primary), var(--secondary)) !important;
+            padding: 12px 25px;
+            margin-left: 15px;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.5);
+            transition: 0.3s;
+        }
+
+
+        .nav-contact:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+        }
+        
+        /* Enhanced About Section */
+        .about-img {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            transition: all 0.5s;
+        }
+        
+        .about-img:hover {
+            transform: scale(1.03);
+        }
+        
+        .border-primary {
+            border-color: var(--primary) !important;
+        }
+        
+        .text-primary {
+            color: var(--primary) !important;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary) !important;
+            border-color: var(--primary) !important;
+            border-radius: 30px;
+            padding: 12px 25px;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.5);
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+        }
+        
+        /* Enhanced Team Section */
+        .team-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .team-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .team-overlay {
+            opacity: 0;
+            transition: all 0.4s;
+            background: linear-gradient(to top, rgba(255, 107, 107, 0.8), transparent);
+        }
+        
+        .team-item:hover .team-overlay {
+            opacity: 1;
+        }
+        
+        .btn-light {
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+        
+        .btn-light:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        /* Enhanced Footer */
+        .bg-light {
+            background-color: #f8f9fa !important;
+        }
+        
+        .footer-top {
+            background-color: #f8f9fa;
+            padding: 70px 0 40px;
+        }
+        
+        .footer-info {
+            padding: 20px;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+        }
+        
+        .footer-info:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .footer-bottom {
+            background: linear-gradient(90deg, var(--dark) 0%, #23282f 100%);
+            padding: 20px 0;
+        }
+        
+        .newsletter-form {
+            position: relative;
+            overflow: hidden;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .newsletter-form input {
+            border-radius: 30px;
+            padding: 15px 25px;
+            border: none;
+        }
+        
+        .newsletter-form button {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            border-radius: 0 30px 30px 0;
+            padding: 0 25px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            border: none;
+            color: white;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .newsletter-form button:hover {
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--primary) 100%);
+        }
+        
+        /* Enhanced Chatbot Button */
+        .chatbot-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.2);
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            z-index: 9999;
+            transition: all 0.3s ease;
+        }
+        
+        .chatbot-button i {
+            margin-right: 10px;
+            font-size: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        .chatbot-button:hover {
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--primary) 100%);
+            transform: scale(1.05) translateY(-5px);
+            box-shadow: 0px 12px 25px rgba(0, 0, 0, 0.25);
+            color: white;
+            text-decoration: none;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            height: 50px;
+            width: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            transition: all 0.5s;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Additional Decorative Elements */
+        .paw-print {
+            position: absolute;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        .paw-print-1 {
+            top: 10%;
+            left: 5%;
+            transform: rotate(25deg);
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        .paw-print-2 {
+            top: 30%;
+            right: 7%;
+            transform: rotate(-15deg);
+            animation: float 7s ease-in-out infinite;
+        }
+        
+        .paw-print-3 {
+            bottom: 20%;
+            left: 10%;
+            transform: rotate(10deg);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .mission-vision-tabs .nav-link {
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .mission-vision-tabs .nav-link.active {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .mission-vision-content {
+            padding: 30px;
+            border-radius: 15px;
+            background-color: white;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* MongoDB Operation Buttons */
+        .mongodb-operations {
+            padding: 40px 0;
+            background-color: rgba(78, 205, 196, 0.05);
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+        
+        .operation-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .operation-btn {
+            background: white;
+            border: none;
+            border-radius: 10px;
+            padding: 20px 30px;
+            min-width: 200px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .operation-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.5s ease;
+            z-index: -1;
+        }
+        
+        .operation-btn:hover::before {
+            left: 100%;
+        }
+        
+        .operation-btn i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            display: block;
+        }
+        
+        .operation-btn h4 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .operation-btn p {
+            margin: 10px 0 0;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+        
+        .operation-insert {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .operation-update {
+            color: var(--secondary);
+            border-bottom: 3px solid var(--secondary);
+        }
+        
+        .operation-read {
+            color: var(--accent);
+            border-bottom: 3px solid var(--accent);
+        }
+        
+        .operation-delete {
+            color: #6A5ACD;
+            border-bottom: 3px solid #6A5ACD;
+        }
+        
+        .operation-btn:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Delete Modal */
+        .delete-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .delete-modal-content {
+            background-color: white;
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        
+        .delete-modal-header {
+            color: #6A5ACD;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 20px;
+            cursor: pointer;
+            background: white;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .delete-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .delete-form input {
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        .delete-form input:focus {
+            border-color: #6A5ACD;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(106, 90, 205, 0.2);
+        }
+        
+        .delete-form button {
+            background: #6A5ACD;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .delete-form button:hover {
+            background: #5849b6;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(106, 90, 205, 0.3);
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.8), rgba(78, 205, 196, 0.8)), url('/api/placeholder/1200/400') center/cover no-repeat;
+            padding: 70px 0;
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .hero-title {
+            font-size: 42px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero-subtitle {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .hero-actions .btn {
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            background-color: white;
+            color: var(--primary);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hero-actions .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .hero-actions .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .hero-actions .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Enhanced KSI-ISS032 Brand Identifier -->
+    <div class="brand-identifier">
+        <span style="--i:1">T</span>
+        <span style="--i:2">E</span>
+        <span style="--i:3">A</span>
+        <span style="--i:4">M</span>
+        <span style="--i:5">-</span>
+        <span style="--i:6">N</span>
+        <span style="--i:7">O</span>
+        <span style="--i:8">-</span>
+        <span style="--i:9">0</span>
+        <span style="--i:10">8</span>
+    </div>
+
+    <!-- Decorative Elements -->
+    <img src="/api/placeholder/100/100" alt="Paw Print" class="paw-print paw-print-1">
+    <img src="/api/placeholder/100/100" alt="Paw Print" class="paw-print paw-print-2">
+    <img src="/api/placeholder/100/100" alt="Paw Print" class="paw-print paw-print-3">
+
+    <!-- Navbar Start -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm py-3 py-lg-0 px-3 px-lg-0 mb-5">
+      <a href="index.html" class="navbar-brand ms-lg-5">
+          <h1 class="m-0 text-uppercase text-dark"><i class="bi bi-shop fs-1 text-primary me-3"></i>Paw Store</h1>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+          <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+          <div class="navbar-nav ms-auto py-0">
+              <a href="login.html" class="nav-item nav-link ">LOGIN</a>
+              <a href="home.html" class="nav-item nav-link active">Home</a>
+              <a href="entry.html" class="nav-item nav-link">Entry</a>
+              <a href="petlist.html" class="nav-item nav-link">Pet List</a>
+          </div>       
+      </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2 class="hero-title">Welcome to Pet Registry</h2>
+            <p class="hero-subtitle">A secure, user-friendly platform to register your beloved pets and connect with a community of animal lovers.</p>
+            
+            <div class="hero-actions">
+                <a href="entry.html" class="btn"><i class="fas fa-plus-circle"></i> Register a Pet</a>
+                <a href="petlist.html" class="btn btn-secondary"><i class="fas fa-search"></i> Browse Pets</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MongoDB Operations Section -->
+    <section class="mongodb-operations">
+        <div class="container">
+            <h2 class="text-center mb-4">MongoDB CRUD Operations</h2>
+            <p class="text-center mb-5">Manage your pet database with these MongoDB operations. Insert new pets, update existing records, browse the pet collection, or remove pets from the database.</p>
+            
+            <div class="operation-buttons">
+                <!-- Insert Button -->
+                <a href="entry.html" class="operation-btn operation-insert">
+                    <i class="fas fa-plus-circle"></i>
+                    <h4>Create</h4>
+                    <p>Add a new pet to database</p>
+                </a>
+
+                <!-- Read Button -->
+                <a href="petlist.html" class="operation-btn operation-read">
+                  <i class="fas fa-search"></i>
+                  <h4>Read & Display</h4>
+                  <p>Browse all registered pets</p>
+              </a>
+                
+                <!-- Update Button -->
+                <a href="update.html" class="operation-btn operation-update">
+                    <i class="fas fa-edit"></i>
+                    <h4>Update</h4>
+                    <p>Modify existing pet data</p>
+                </a>
+                
+                <!-- Delete Button -->
+                <button id="openDeleteModal" class="operation-btn operation-delete">
+                  <i class="fas fa-trash-alt"></i>
+                  <h4>Delete</h4>
+                  <p>Remove a pet from database</p>
+              </button>
+          </div>
+      </div>
+  </section>
+
+  <!-- Delete Modal -->
+  <div class="delete-modal" id="deleteModal">
+      <div class="delete-modal-content">
+          <div class="delete-modal-header">
+              <h3>Delete Pet Record</h3>
+              <span class="close-modal" id="closeDeleteModal">&times;</span>
+          </div>
+          <form class="delete-form" id="deleteForm">
+              <input type="text" id="petId" placeholder="Enter Pet ID" required>
+              <button type="submit">Delete Pet</button>
+          </form>
+      </div>
+  </div>
+
+  <!-- Footer Start -->
+  <div class="container-fluid bg-dark text-white-50 py-4">
+      <div class="container">
+          <div class="row g-5">
+              <div class="col-md-6 text-center text-md-start">
+                  <p class="mb-md-0">&copy; <a class="text-white" href="#">Paw Store</a>. All Rights Reserved.</p>
+              </div>
+              <div class="col-md-6 text-center text-md-end">
+                  <p class="mb-0">Designed by:<a class="text-white" href="#">Team-No-08</a></p>
+              </div>
+          </div>
+      </div>
+  </div>
+  <!-- Footer End -->
+
+ 
+
+  <!-- Back to Top -->
+  <a href="#" class="back-to-top">
+      <i class="bi bi-arrow-up text-white"></i>
+  </a>
+
+  <!-- JavaScript Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+  <!-- Template Javascript -->
+  <script>
+      // Back to top button functionality
+      $(window).scroll(function () {
+          if ($(this).scrollTop() > 300) {
+              $('.back-to-top').addClass('show');
+          } else {
+              $('.back-to-top').removeClass('show');
+          }
+      });
+      $('.back-to-top').click(function () {
+          $('html, body').animate({scrollTop: 0}, 500);
+          return false;
+      });
+
+      // Delete modal functionality
+      const deleteModal = document.getElementById('deleteModal');
+      const openDeleteBtn = document.getElementById('openDeleteModal');
+      const closeDeleteBtn = document.getElementById('closeDeleteModal');
+      
+      if (openDeleteBtn) {
+          openDeleteBtn.addEventListener('click', () => {
+              deleteModal.style.display = 'flex';
+          });
+      }
+      
+      if (closeDeleteBtn) {
+          closeDeleteBtn.addEventListener('click', () => {
+              deleteModal.style.display = 'none';
+          });
+      }
+      
+     // Modal close functionality
+window.addEventListener('click', (event) => {
+    if (event.target == deleteModal) {
+        deleteModal.style.display = 'none';
+    }
+});
+
+// Validate MongoDB ObjectId (24-character hex string)
+function isValidObjectId(_id) {
+    return _id && _id.match(/^[0-9a-fA-F]{24}$/);
+}
+
+// Delete form submission
+const deleteForm = document.getElementById('deleteForm');
+if (deleteForm) {
+    deleteForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const _id = document.getElementById('petId').value;
+        
+        // Add validation check here, before proceeding
+        if (!isValidObjectId(_id)) {
+            alert('Please enter a valid MongoDB Object ID (24-character hexadecimal string)');
+            return;
+        }
+        
+        try {
+            // Send delete request to your backend API
+            const response = await fetch(`/api/pets/${_id}`, {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+            
+            const data = await response.json();
+            
+            if (response.ok) {
+                alert(`Pet with ID ${_id} has been successfully deleted from the database.`);
+                deleteModal.style.display = 'none';
+                deleteForm.reset();
+                
+                // Optionally refresh the page to show updated pet list
+                // window.location.reload();
+            } else {
+                alert(`Error: ${data.message || 'Failed to delete the pet. Invalid Object ID or pet not found.'}`);
+            }
+        } catch (error) {
+            console.error('Delete operation failed:', error);
+            alert('Failed to delete the pet. Please check if the Object ID is valid.');
+        }
+    });
+}
+  </script>
+</body>
+</html>
